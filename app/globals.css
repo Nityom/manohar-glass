@@ -57,13 +57,19 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-geist), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 .site-loader { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; background: #0b0b0d; pointer-events: none; transition: opacity .35s ease, visibility .35s; animation: loader-fallback 0s 6s forwards; }
 .site-loader.is-ready { opacity: 0; visibility: hidden; }
-.site-loader-mark { position: relative; display: grid; place-items: center; padding: 24px 35px; overflow: hidden; animation: loader-entrance .65s var(--display-ease) both; }
+.site-loader-content { display: grid; justify-items: center; gap: 22px; animation: loader-entrance .65s var(--display-ease) both; }
+.site-loader-mark { position: relative; display: grid; place-items: center; width: clamp(155px, 16vw, 205px); aspect-ratio: 1; overflow: hidden; }
 .site-loader-mark::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #f5e1c633 50%, transparent 65%); transform: translateX(-140%); animation: loader-glint 2.2s ease-in-out infinite; }
-.site-loader-logo { width: clamp(90px, 10vw, 145px); height: auto; }
+.site-loader-frame { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 1; }
+.site-loader-frame-track { stroke: #f5e1c626; }
+.site-loader-frame-progress { stroke: #d9ba93; transition: stroke-dashoffset .1s linear; }
+.site-loader-logo { width: 68%; height: auto; }
+.site-loader-progress { margin: 0; color: #d9ba93; font-size: .75rem; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+.site-loader-progress span { margin-left: 2px; opacity: .65; }
 @keyframes loader-entrance { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes loader-glint { 0%, 15% { transform: translateX(-140%); } 65%, 100% { transform: translateX(140%); } }
 @keyframes loader-fallback { to { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .site-loader { transition: none; } .site-loader-mark, .site-loader-mark::after { animation: none; } .site-loader-mark::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .site-loader { transition: none; } .site-loader-content, .site-loader-mark::after { animation: none; } .site-loader-mark::after { display: none; } .site-loader-frame-progress { transition: none; } }
 button { cursor: pointer; }
 section[id], article[id], .collection-info[id] { scroll-margin-top: 90px; }
 #home { scroll-margin-top: 0; }
