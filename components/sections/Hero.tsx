@@ -8,6 +8,7 @@ import { useFilmSound } from '../FilmSound';
 import { LinkButton } from '../ui';
 
 const film = '/videos/prism.mp4';
+const mobileFilm = '/videos/prism_9%2A16.mp4';
 const framesPerSecond = 24;
 const services = [
   ['Decorative Glass', 'Glass etching, UV printing and decorative mandirs.'],
@@ -84,10 +85,18 @@ export default function Hero() {
       media.addEventListener('loadeddata', showFrame);
       media.addEventListener('seeked', showFrame);
       media.addEventListener('error', usePoster);
-      media.src = film;
+      const mobileScreen = window.matchMedia('(max-width: 600px)');
+      const selectFilm = () => {
+        screen.classList.remove('hero-frame-ready');
+        media.src = mobileScreen.matches ? mobileFilm : film;
+        media.load();
+      };
+      mobileScreen.addEventListener('change', selectFilm);
+      selectFilm();
       seekFrame();
 
       return () => {
+        mobileScreen.removeEventListener('change', selectFilm);
         media.removeEventListener('loadedmetadata', seekFrame);
         media.removeEventListener('loadeddata', showFrame);
         media.removeEventListener('seeked', showFrame);

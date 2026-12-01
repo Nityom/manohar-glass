@@ -424,6 +424,7 @@ body:has(.hero:not(.hero-scrubbing)) .sound-toggle { visibility: hidden; }
   .section-copy { line-height: 1.58; }
   .brand-word { font-size: 1.87rem; }
   .hero { --film-crop: calc(84% - var(--film-progress) * 16.5%); }
+  .hero-film { object-position: center; }
   .hero-content { align-self: end; padding: 16px 0 22px; }
   .hero-services { align-self: center; padding: 12px 0 20px; }
   .hero-services h2 { font-size: .7rem; margin-bottom: 14px; }
