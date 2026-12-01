@@ -8,7 +8,7 @@ import { useFilmSound } from '../FilmSound';
 import { LinkButton } from '../ui';
 
 const film = '/videos/prism.mp4';
-const mobileFilm = '/videos/prism_9%2A16.mp4';
+const mobileFilm = '/videos/prism-mobile-scrub.mp4';
 const framesPerSecond = 24;
 const services = [
   ['Decorative Glass', 'Glass etching, UV printing and decorative mandirs.'],
